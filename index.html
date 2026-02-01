@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CAT BACKGROUND */
+    .cats {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        url("https://i.imgur.com/JU7Y6zD.png"),
+        url("https://i.imgur.com/tR9ZP3K.png"),
+        url("https://i.imgur.com/2yaf2wb.png");
+      background-size: 120px;
+      background-repeat: repeat;
+      opacity: 0.15;
+      z-index: -2;
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.6; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #no {
+      background-color: #ffffff;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    /* YES SCREEN */
+    .yes-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      font-size: 2rem;
+      padding: 20px;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cats"></div>
+
+  <div class="container">
+    <h1>Sweety, will you be my Valentine?</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="yes-screen" id="yesScreen">
+    <div>
+      <p>Yay! I knew it — you would say yes!!!!! 🐱❤️</p>
+      <p>You will be updated of the place and time shortly, madame.</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const yesScreen = document.getElementById("yesScreen");
+
+    // Runaway No button
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+      yesScreen.style.display = "flex";
+    });
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
